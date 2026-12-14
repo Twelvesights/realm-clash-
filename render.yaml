@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: realm-clash
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production

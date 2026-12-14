@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <title>Realm Clash</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="home-screen" class="screen home-screen">
+        <div class="brand-mark" aria-hidden="true">RC</div>
+        <p class="eyebrow">MULTIPLAYER ARENA</p>
+        <h1>REALM <span>CLASH</span></h1>
+        <p class="intro">Enter the arena. Outplay your rivals. Rise in power.</p>
+
+        <div class="home-card">
+          <label for="player-name">YOUR FIGHTER NAME</label>
+          <input id="player-name" maxlength="16" autocomplete="nickname" placeholder="Choose a name">
+          <button id="create-button" class="button button-primary">Create an arena <span>→</span></button>
+          <div class="divider"><span>OR JOIN WITH A CODE</span></div>
+          <div class="join-row">
+            <input id="room-code-input" maxlength="6" autocomplete="off" placeholder="6-LETTER CODE" aria-label="Arena join code">
+            <button id="join-button" class="button button-secondary">Join</button>
+          </div>
+          <p id="home-error" class="message error-message" role="alert"></p>
+        </div>
+
+        <div class="how-to-play">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+          <div><kbd>SPACE</kbd><span>Attack</span></div>
+          <p>Win eliminations to gain power and hit harder.</p>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" hidden>
+        <header class="game-header">
+          <a class="wordmark" href="/" aria-label="Realm Clash home">REALM <span>CLASH</span></a>
+          <div class="room-share">
+            <span>ARENA CODE</span>
+            <strong id="room-code-display">------</strong>
+            <button id="copy-code-button" class="copy-button" type="button">Copy</button>
+          </div>
+          <div class="connection"><i id="connection-dot"></i><span id="connection-label">Connected</span></div>
+          <button id="leave-button" class="leave-button" type="button">Leave arena</button>
+        </header>
+
+        <div class="arena-layout">
+          <section class="arena-panel">
+            <div class="arena-heading">
+              <div><p class="eyebrow">LIVE MATCH</p><h2>The Clash Grounds</h2></div>
+              <span id="player-count" class="player-count">0 fighters</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="arena" width="960" height="540" aria-label="Multiplayer arena"></canvas>
+              <div id="canvas-hint" class="canvas-hint">Share the code to bring fighters into your arena</div>
+            </div>
+            <div class="arena-controls">
+              <div><span class="control-icon">WASD</span><span>to move</span></div>
+              <div><span class="control-icon">SPACE</span><span>to attack</span></div>
+              <p id="match-notice" aria-live="polite"></p>
+            </div>
+            <div class="touch-controls" aria-label="Touch controls">
+              <div class="touch-dpad">
+                <button data-direction="up" aria-label="Move up">↑</button>
+                <button data-direction="left" aria-label="Move left">←</button>
+                <button data-direction="down" aria-label="Move down">↓</button>
+                <button data-direction="right" aria-label="Move right">→</button>
+              </div>
+              <button id="touch-attack" class="touch-attack">ATTACK</button>
+            </div>
+          </section>
+
+          <aside class="score-panel">
+            <div class="panel-title"><span>FIGHTERS</span><span id="score-count">00</span></div>
+            <div id="scoreboard" class="scoreboard"></div>
+            <div class="power-guide">
+              <p class="eyebrow">POWER LEVELS</p>
+              <div><span class="level-chip">01</span><span>Start as a challenger</span></div>
+              <div><span class="level-chip level-chip-bright">10</span><span>Maximum power</span></div>
+              <p>Eliminations raise your level. Getting knocked out lowers it.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script src="/game.js" defer></script>
+  </body>
+</html>
